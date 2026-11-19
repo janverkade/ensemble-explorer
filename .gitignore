@@ -5,3 +5,7 @@
 .httr-oauth
 .DS_Store
 .quarto
+data/
+*.grib2
+*.grib2.bz2
+*.sqlite
