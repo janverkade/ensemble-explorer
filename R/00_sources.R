@@ -16,9 +16,13 @@ sources <- list(
   )
 )
 
+# Project root: set by the app via options(ensemble.root = ...); otherwise the
+# current working directory (so run scripts from the project root).
+root <- getOption("ensemble.root", default = normalizePath(getwd()))
+
 paths <- list(
-  raw    = "data/raw",
-  grid   = "data/grid",
-  db     = "data/ensemble_explorer.sqlite",
-  basins = "gis/maas_rijn_bekkens.shp"
+  raw    = file.path(root, "data/raw"),
+  grid   = file.path(root, "data/grid"),
+  db     = file.path(root, "data/ensemble_explorer.sqlite"),
+  basins = file.path(root, "gis/maas_rijn_bekkens.shp")
 )

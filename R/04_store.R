@@ -11,6 +11,7 @@ db_connect <- function(path = paths$db) {
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
   con <- dbConnect(SQLite(), path)
   dbExecute(con, "PRAGMA journal_mode = WAL")
+  dbExecute(con, "PRAGMA busy_timeout = 60000")   # wait for other processes (app, scheduled ingest)
   dbExecute(con, "
     CREATE TABLE IF NOT EXISTS runs (
       source TEXT NOT NULL, run_time INTEGER NOT NULL, parsed_at INTEGER NOT NULL,

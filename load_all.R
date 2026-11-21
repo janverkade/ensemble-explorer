@@ -1,6 +1,10 @@
-# load_all.R -- source all modules in order. Run from the project root.
-# Usage: source("load_all.R")
+# load_all.R -- source all modules in order.
+# Usage (from the project root): source("load_all.R")
+# The app sets options(ensemble.root = <project root>) first, so that paths do
+# not depend on the working directory.
 
-for (f in sort(list.files("R", pattern = "^[0-9]{2}_.*\\.R$", full.names = TRUE))) {
+root <- getOption("ensemble.root", default = normalizePath(getwd()))
+for (f in sort(list.files(file.path(root, "R"), pattern = "^[0-9]{2}_.*\\.R$",
+                          full.names = TRUE))) {
   source(f)
 }

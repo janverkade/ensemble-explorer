@@ -42,3 +42,16 @@ table_I(daily, units, "Rijn") |> table_I_wide() |> print(width = Inf)
 table_calendar_day(p, m = 1, tz = "UTC") |> summarise(any_prorated = any(prorated))
 
 dbDisconnect(con)
+
+# --- 6. Tables II and III (one unit, all members) ---------------------------
+con <- db_connect()
+p   <- read_run(con, src$id, run$init)
+dm  <- table_members_day(p, unit_id = "15", tz = "Europe/Amsterdam")   # "15" = Rijn
+table_II(dm)$data |> select(-starts_with("v_")) |> print(width = Inf, n = 25)
+table_III(dm) |> print(width = Inf)
+
+# The mean is linear: the Total mean must equal the sum of the daily means.
+ml <- members_long(dm, day_header_tbl(dm))
+mm <- ml |> summarise(m = mean(x), .by = col)
+c(sum_of_day_means = sum(mm$m[mm$col != "Total"]), total_mean = mm$m[mm$col == "Total"])
+dbDisconnect(con)

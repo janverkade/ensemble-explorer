@@ -1,0 +1,13 @@
+name: ensemble-explorer
+title: ensemble-explorer
+username: janverkade
+account: janverkade
+server: connect.posit.cloud
+hostUrl: https://api.connect.posit.cloud/v1
+appId: 01a1fda8-2e19-ea29-aa13-b8a5063a1d94
+appGuid:
+bundleId:
+url: https://connect.posit.cloud/janverkade/content/01a1fda8-2e19-ea29-aa13-b8a5063a1d94
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

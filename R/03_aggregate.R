@@ -9,13 +9,33 @@ load_basins <- function(path = paths$basins) {
   st_read(path, quiet = TRUE) |> st_make_valid()
 }
 
+# Upstream -> downstream order of the sub-basins, per basin. Units are ordered by
+# where they join the main stem (the "tot X" units end at X). This comes from
+# geographic knowledge, not from the shapefile: check it and edit freely.
+# Names must match the `name` column of the shapefile exactly.
+unit_order <- c(
+  # Meuse
+  "Maas tot Verdun", "Chiers", "S\u00e9mois", "Viroin", "Maas tot Chooz",
+  "Lesse", "Sambre", "M\u00e9haigne", "Ambl\u00e8ve", "Ourthe", "Vesdre",
+  "Jeker", "Maas tot Maastricht",
+  # Rhine
+  "Swiss Rhine", "Rijn tot Karlsruhe", "Neckar", "Main", "Rijn tot Mainz",
+  "Nahe", "Lahn", "Moezel", "Sieg", "Rijn tot Keulen", "Erft", "Ruhr",
+  "Lippe", "Rijn tot Lobith"
+)
+
 # One row per unit. level: "basin" (entire Maas / Rijn) or "subbasin".
+# order: position upstream -> downstream within the basin (whole basins last).
 load_units <- function(path = paths$basins) {
-  st_read(path, quiet = TRUE) |>
+  u <- st_read(path, quiet = TRUE) |>
     st_drop_geometry() |>
     as_tibble() |>
     transmute(subbasin_id = as.character(id), name, basin,
-              level = if_else(name %in% c("Maas", "Rijn"), "basin", "subbasin"))
+              level = if_else(name %in% c("Maas", "Rijn"), "basin", "subbasin"),
+              order = if_else(level == "basin", 1000L, match(name, unit_order)))
+  missing <- u$name[is.na(u$order)]
+  if (length(missing)) stop("Not in unit_order: ", paste(missing, collapse = ", "))
+  u
 }
 
 # Voronoi cells around the grid-cell centres (an approximation of the ICON
