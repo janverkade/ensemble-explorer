@@ -70,11 +70,11 @@
 </node>
 <node CREATED="1795099443577" ID="ID_1101531699" MODIFIED="1795099459709" POSITION="right" TEXT="part III: show basin-average precipitation in a table">
 <node CREATED="1795099857699" ID="ID_1428603753" MODIFIED="1795100043735" TEXT="for all tables: allow for time zone selection, for display "/>
-<node CREATED="1795099551964" ID="ID_635256770" MODIFIED="1795099565714" TEXT="table I: calendar day precip vs sub-basins">
+<node CREATED="1795099551964" ID="ID_635256770" MODIFIED="1795250758964" TEXT="table I: calendar day precip vs basins">
 <node CREATED="1795100061269" ID="ID_1262290958" MODIFIED="1795100075122" TEXT="data will need to be accumulated to calendar days in time zone of choice"/>
 <node CREATED="1795099591502" ID="ID_851778290" MODIFIED="1795099598869" TEXT="can be done for a single ensemble member only"/>
 <node CREATED="1795099599143" ID="ID_1530370088" MODIFIED="1795099617382" TEXT="so there would need to be an ensemble selection somehow"/>
-<node CREATED="1795099062242" ID="ID_982780451" MODIFIED="1795099071214" TEXT="rows: rhine sub-basins"/>
+<node CREATED="1795099062242" ID="ID_982780451" MODIFIED="1795250763940" TEXT="rows: basins"/>
 <node CREATED="1795099071469" ID="ID_681683990" MODIFIED="1795099082619" TEXT="columns: calendar days"/>
 </node>
 <node CREATED="1795099866371" ID="ID_1766403608" MODIFIED="1795099875433" TEXT="table II: quantiles">
