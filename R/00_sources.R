@@ -20,9 +20,13 @@ sources <- list(
 # current working directory (so run scripts from the project root).
 root <- getOption("ensemble.root", default = normalizePath(getwd()))
 
+# Data folder: <root>/data, unless the environment variable ENSEMBLE_DATA_DIR
+# points elsewhere (e.g. a persistent disk in a container).
+data_dir <- Sys.getenv("ENSEMBLE_DATA_DIR", unset = file.path(root, "data"))
+
 paths <- list(
-  raw    = file.path(root, "data/raw"),
-  grid   = file.path(root, "data/grid"),
-  db     = file.path(root, "data/ensemble_explorer.sqlite"),
+  raw    = file.path(data_dir, "raw"),
+  grid   = file.path(data_dir, "grid"),
+  db     = file.path(data_dir, "ensemble_explorer.sqlite"),
   basins = file.path(root, "gis/maas_rijn_bekkens.shp")
 )

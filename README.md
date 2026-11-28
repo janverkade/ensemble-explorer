@@ -74,3 +74,20 @@ within seconds if that run is already stored. Check hourly with cron (`crontab -
 takes about 15 minutes). Cron does not catch up when the laptop was off or asleep;
 the next hourly check does. The app can stay open meanwhile (WAL mode); press
 "Check DWD server"/reselect the run to see the new one.
+
+## Deploying to Hugging Face
+
+`huggingface/` holds a Dockerfile and a Space card for a (private) Hugging Face
+Docker Space. The Space clones this GitHub repo while building.
+
+1. GitHub: create a fine-grained personal access token with read-only
+   "Contents" access to this repository only.
+2. Hugging Face: New Space, SDK "Docker" (blank), visibility private.
+3. Space settings, "Variables and secrets": add the secret `GITHUB_TOKEN`.
+4. Space "Files": upload `huggingface/Dockerfile` and `huggingface/README.md`
+   to the root of the Space (replacing its README). The build starts by itself;
+   the first one takes a while.
+5. Optional: Space settings, "Persistent storage". When `/data` is present the
+   database is kept there (`ENSEMBLE_DATA_DIR`), so stored runs survive restarts.
+
+To deploy new code: push to GitHub, then Space settings, "Factory rebuild".
