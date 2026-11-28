@@ -6,7 +6,9 @@
 # tables, so map and tables always agree.
 
 library(sf)
-library(tidyverse)
+library(dplyr)
+library(tidyr)
+library(lubridate)
 
 # Unit polygons, simplified for fast drawing (about 500 m); cached.
 load_map_polygons <- function(cache = file.path(paths$grid, "basins_simplified.rds")) {

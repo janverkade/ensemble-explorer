@@ -5,7 +5,8 @@
 
 library(DBI)
 library(RSQLite)
-library(tidyverse)
+library(dplyr)
+library(lubridate)
 
 db_connect <- function(path = paths$db) {
   dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)

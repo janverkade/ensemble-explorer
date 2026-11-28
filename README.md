@@ -1,7 +1,7 @@
 # ensemble-explorer
 
 Download, parse, map and tabulate ensemble precipitation forecasts (first product:
-DWD ICON-EU-EPS) for the Meuse and Rhine basins. R, tidyverse, SQLite, later Shiny.
+DWD ICON-EU-EPS) for the Meuse and Rhine basins. R (dplyr, tidyr, purrr), SQLite, Shiny.
 
 ## Layout
 
@@ -37,14 +37,16 @@ Each file defines functions only (no Shiny); the app will call them.
 
 System packages (Ubuntu):
 
-    sudo apt install -y libeccodes-tools libharfbuzz-dev libfribidi-dev \
-      libfreetype6-dev libpng-dev libtiff-dev libjpeg-dev libgdal-dev libgeos-dev \
+    sudo apt install -y libeccodes-tools libpng-dev libgdal-dev libgeos-dev \
       libproj-dev libudunits2-dev libcurl4-openssl-dev libssl-dev libxml2-dev libsqlite3-dev
 
-R packages (inside the renv project):
+R packages (inside the renv project): `renv::restore()`. The direct dependencies are
 
-    renv::install(c("tidyverse", "sf", "terra", "shiny", "DBI", "RSQLite", "httr2",
-                    "xml2", "rvest", "R.utils", "lubridate", "leaflet", "DT", "furrr", "callr"))
+    dplyr tidyr purrr stringr tibble lubridate sf DBI RSQLite rvest R.utils furrr
+    shiny DT leaflet htmltools callr
+
+`.renvignore` keeps the one-off setup scripts (`R/00_*.r`, `scripts/first_run.R`)
+out of `renv.lock`; they also need `usethis` and `ggplot2`.
 
 Add to `.gitignore`: `data/`, `*.grib2`, `*.grib2.bz2`, `*.sqlite`
 

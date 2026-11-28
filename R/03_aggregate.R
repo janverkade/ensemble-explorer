@@ -3,7 +3,7 @@
 # The weights are built ONCE and cached; every run then only needs a weighted sum.
 
 library(sf)
-library(tidyverse)
+library(dplyr)
 
 load_basins <- function(path = paths$basins) {
   st_read(path, quiet = TRUE) |> st_make_valid()

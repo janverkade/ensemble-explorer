@@ -3,7 +3,10 @@
 # and fetch the grid (cell-centre coordinates) once.
 # Needs dump_values() from 02_parse.R at call time (get_grid only).
 
-library(tidyverse)   # also attaches lubridate
+library(dplyr)
+library(purrr)
+library(stringr)
+library(lubridate)
 library(rvest)
 
 list_dir <- function(url) {

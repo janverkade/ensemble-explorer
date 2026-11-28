@@ -3,7 +3,10 @@
 # unstructured ICON grid) and aggregate to sub-basin means.
 # Requires the ecCodes command-line tools:  sudo apt install libeccodes-tools
 
-library(tidyverse)
+library(dplyr)
+library(purrr)
+library(stringr)
+library(lubridate)
 library(furrr)
 
 # All values of one GRIB file (one member), or the single message of a

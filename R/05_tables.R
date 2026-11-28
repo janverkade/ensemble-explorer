@@ -4,7 +4,10 @@
 # so that calendar days can be built in ANY display time zone.
 # Every table uses to_hourly(), so they cannot disagree about the rule.
 
-library(tidyverse)
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(lubridate)
 
 # native intervals -> hourly slices, uniform within each interval
 to_hourly <- function(p) {
