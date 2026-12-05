@@ -20,14 +20,14 @@ weights_summary(w, units) |> print(n = 29)   # sum_w must be 1 everywhere
 
 # --- 3. What is on the server? ----------------------------------------------
 run <- latest_complete_run(src)
-run |> select(hour, n, init)
+run |> select(init, dir)
 
 # --- 4. Download, parse, store the latest run (about 3-5 minutes) ---------
 con <- db_connect()
 system.time(run_pipeline(src, con, w, workers = 2))
 
 list_runs(con)
-dbGetQuery(con, "SELECT COUNT(*) AS n FROM precip")   # expect 74240 per run
+dbGetQuery(con, "SELECT COUNT(*) AS n FROM precip")   # expect 104400 per run (90 intervals x 40 members x 29 units)
 
 # --- 5. Read it back and test the tables -----------------------------------
 p <- read_run(con, src$id, run$init)

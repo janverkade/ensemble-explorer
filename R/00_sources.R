@@ -7,9 +7,9 @@ sources <- list(
   icon_eu_eps = list(
     id         = "icon-eu-eps",
     label      = "DWD ICON-EU-EPS",
-    base_url   = "https://opendata.dwd.de/weather/nwp/icon-eu-eps/grib/",
-    run_hours  = c("00", "06", "12", "18"),
-    n_files    = 65,      # lead times per run: 1 h to +48, 3 h to +72, 6 h to +120
+    base_url   = "https://opendata.dwd.de/weather/nwp/v1/m/icon-eu-eps/p/",
+    param      = "TOT_PREC",
+    n_files    = 91,      # lead times per member: +0, 1 h to +75, 3 h to +120
     n_members  = 40,      # perturbationNumber 1..40, no control run
     ncells     = 342428,  # native icosahedral grid
     cumulative = TRUE     # tot_prec is accumulated since the start of the run

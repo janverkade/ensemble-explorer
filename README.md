@@ -8,7 +8,7 @@ DWD ICON-EU-EPS) for the Meuse and Rhine basins. R (dplyr, tidyr, purrr), SQLite
 ```
 load_all.R              sources R/*.R in order
 R/00_sources.R          config: products, paths
-R/01_download.R         latest complete run, download + decompress, grid
+R/01_download.R         latest complete run, download (joins members per lead time), grid
 R/02_parse.R            GRIB -> sub-basin means (ecCodes grib_filter)
 R/03_aggregate.R        shapefile -> units, cell-to-unit area weights
 R/04_store.R            SQLite schema, store/read runs (UTC, native time step)
@@ -26,12 +26,17 @@ Each file defines functions only (no Shiny); the app will call them.
 ## Design decisions
 
 - Times in the database are UTC (epoch seconds).
-- Values are stored in the **native** interval (1 h to +48, 3 h to +72, 6 h to +120)
+- Values are stored in the **native** interval (1 h to +75, 3 h to +120; runs
+  fetched before December 2026 have 1 h to +48, 3 h to +72, 6 h to +120)
   with `interval_h`; hourly disaggregation (uniform within each interval) happens
   when displaying, in `to_hourly()`, so any display time zone works.
 - Units overlap by design (entire basins Maas/Rijn contain the sub-basins), so the
   cell weights are many-to-many. Each unit's weights sum to 1.
 - Model resolution is about 100 km2 per cell; see `weights_summary()` (`n_eff`).
+- DWD serves one GRIB file per member and lead time
+  (`.../v1/m/icon-eu-eps/p/TOT_PREC/r/<run>/e/<member>/s/PT<lead>H00M.grib2`).
+  `download_run()` joins the 40 members of each lead time into one file, so
+  the parser reads one multi-member file per lead time.
 
 ## Setup
 

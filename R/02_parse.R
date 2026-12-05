@@ -40,7 +40,8 @@ read_members <- function(grib, cells) {
 }
 
 # Parse a whole run.
-#   files:   decompressed GRIB paths of one run (from download_run())
+#   files:   GRIB paths of one run, one file per lead time with all members
+#            (from download_run())
 #   weights: tibble(cell_id, subbasin_id, weight) from build_cell_weights()
 #   init:    run init time (POSIXct, UTC)
 # Returns the tidy table stored in the database:
